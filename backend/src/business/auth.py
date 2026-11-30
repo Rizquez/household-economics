@@ -7,7 +7,7 @@ from fastapi import HTTPException, status
 
 from src.business.core import Business
 from src.business.services import send_access_request_email
-from src.env import is_render_environment
+from src.env import is_server_environment
 from src.schemas import CurrentUser
 from src.schemas.enums import Role, CurrencyType
 
@@ -50,7 +50,7 @@ class AuthBusiness(Business):
                     user.access_allowed = False
                 session.flush()
 
-                if is_render_environment():
+                if is_server_environment():
                     try:
                         send_access_request_email(
                             user.name,

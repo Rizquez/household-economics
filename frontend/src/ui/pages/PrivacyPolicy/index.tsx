@@ -138,7 +138,7 @@ const PrivacyPolicy = () => {
 
           <p>
             Currently, the project uses the following third-party providers:
-            Clerk, Render, EmailJS, and Google Fonts.
+            Clerk, EmailJS and Google Fonts.
           </p>
 
           <p>
@@ -156,22 +156,6 @@ const PrivacyPolicy = () => {
               >
                 <span className="min-w-0 wrap-break-word">
                   Clerk Privacy Policy
-                </span>
-                <FontAwesomeIcon
-                  icon={paths.privacypolicy.icon}
-                  className="shrink-0"
-                />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://render.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClassName}
-              >
-                <span className="min-w-0 wrap-break-word">
-                  Render Privacy Policy
                 </span>
                 <FontAwesomeIcon
                   icon={paths.privacypolicy.icon}
