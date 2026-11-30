@@ -28,7 +28,7 @@ const AnnualBudget = () => {
           </h1>
 
           <p className="text-sm text-text-secondary">
-            Plan, adjust, and keep track of your family budget by category.
+            Plan, adjust and keep track of your family budget by category.
           </p>
         </header>
 

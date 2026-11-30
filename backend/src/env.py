@@ -58,8 +58,8 @@ def is_local_environment() -> bool:
     return _get_environment() == "LOCAL"
 
 
-def is_render_environment() -> bool:
-    return _get_environment() == "RENDER"
+def is_server_environment() -> bool:
+    return _get_environment() == "SERVER"
 
 
 def get_rate_limit_requests() -> int:

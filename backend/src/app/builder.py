@@ -8,13 +8,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.rate_limit import RateLimitMiddleware
 
 if TYPE_CHECKING:
-    from src.app.settings import Local, Render
+    from src.app.settings import Local, Server
 
 
 CallNext = Callable[[Request], Awaitable[Response]]
 
 
-def builder_app(settings: Union["Local", "Render"]) -> FastAPI:
+def builder_app(settings: Union["Local", "Server"]) -> FastAPI:
     app = FastAPI(
         title="Household-Economics-Backend",
         version=settings.VERSION,

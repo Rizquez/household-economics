@@ -36,7 +36,7 @@ const Home = () => {
 
           <p className="mt-4 max-w-xl text-base leading-7 text-text-secondary sm:mt-5 sm:text-lg sm:leading-8 lg:mt-6">
             Keep track of your income and expenses, plan annual budgets, monitor
-            your monthly progress, and grow your family&apos;s savings and
+            your monthly progress and grow your family&apos;s savings and
             investments, all in one simple place.
           </p>
 
@@ -69,13 +69,13 @@ const Home = () => {
           <FeatureCard
             icon={faPiggyBank}
             title="Savings and investments"
-            description="Keep track of your goals, investments, and plans for the future."
+            description="Keep track of your goals, investments and plans for the future."
           />
 
           <FeatureCard
             icon={faChartLine}
             title="Monthly tracking"
-            description="Keep a detailed record of your expenses related to your budget, savings, and investments each month."
+            description="Keep a detailed record of your expenses related to your budget, savings and investments each month."
           />
         </div>
       </section>
