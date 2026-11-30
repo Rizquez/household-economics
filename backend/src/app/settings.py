@@ -3,7 +3,7 @@ from fastapi import status, HTTPException
 
 from src.env import (
     is_local_environment,
-    is_render_environment,
+    is_server_environment,
     get_clerk_issuer,
     get_clerk_jwks_url,
     get_clerk_secret_key,
@@ -37,12 +37,12 @@ class Local(Base):
     RATE_LIMIT_WINDOW_SECONDS = get_rate_limit_window_seconds()
 
 
-class Render(Base):
+class Server(Base):
     HOST: str = "0.0.0.0"
     DEBUG: bool = False
     RELOAD: bool = False
     ENABLE_DOCS: bool = False
-    CORS_ALLOWED_ORIGINS = ["https://household-economics.netlify.app"]
+    CORS_ALLOWED_ORIGINS = ["https://household-economics.pekafamily.com"]
     ENABLE_HSTS = True
 
     def __init__(self) -> None:
@@ -50,11 +50,11 @@ class Render(Base):
         self.RATE_LIMIT_WINDOW_SECONDS = get_rate_limit_window_seconds()
 
 
-def get_settings() -> Union[Local, Render]:
+def get_settings() -> Union[Local, Server]:
     if is_local_environment():
         return Local()
-    elif is_render_environment():
-        return Render()
+    elif is_server_environment():
+        return Server()
     else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
