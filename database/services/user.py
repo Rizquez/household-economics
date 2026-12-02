@@ -24,4 +24,6 @@ class UserService(ServiceBase):
 
     @classmethod
     def get_user_by_email(cls, session: "scoped_session", email: str) -> Optional[User]:
-        return cls.find(session, func.lower(User.email) == email.strip().lower(), model=User)
+        return cls.find(
+            session, func.lower(User.email) == email.strip().lower(), model=User
+        )

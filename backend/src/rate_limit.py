@@ -22,10 +22,7 @@ def identify_client(request: Request) -> str:
 
     trusted_proxies = get_trusted_proxy_ips()
 
-    if not any(
-        client_address == ip_address(proxy_ip)
-        for proxy_ip in trusted_proxies
-    ):
+    if not any(client_address == ip_address(proxy_ip) for proxy_ip in trusted_proxies):
         return client_ip
 
     forwarded_ips = request.headers.getlist("cf-connecting-ip")

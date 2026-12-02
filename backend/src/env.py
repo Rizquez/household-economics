@@ -73,10 +73,5 @@ def get_rate_limit_window_seconds() -> int:
 
 def get_trusted_proxy_ips() -> Tuple[str, ...]:
     value = os.getenv("TRUSTED_PROXY_IPS", "")
-    
-    return tuple(
-        proxy_ip.strip()
-        for proxy_ip in value.split(",")
-        if proxy_ip.strip()
-    )
 
+    return tuple(proxy_ip.strip() for proxy_ip in value.split(",") if proxy_ip.strip())

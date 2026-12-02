@@ -49,11 +49,7 @@ const ApplicationSession = () => {
 
   const identityKey = `${userId ?? "anonymous"}:${sessionId ?? "none"}`;
 
-  return (
-    <AuthenticatedApplication
-      key={identityKey}
-    />
-  );
+  return <AuthenticatedApplication key={identityKey} />;
 };
 
 if (!CLERK_PUBLISHABLE_KEY) {
