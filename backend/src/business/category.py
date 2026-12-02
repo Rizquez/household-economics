@@ -131,19 +131,14 @@ class CategoryBusiness(Business):
     def delete_category(cls, category_id: int, family_id: int) -> None:
         session = cls.create_session()
         try:
-            category = cls.db.get(session, category_id, Category)
-            if not category:
+            deleted = cls.db.delete_category(session, category_id, family_id)
+
+            if not deleted:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
                     detail=f"No category were found associated with ID: {category_id}.",
                 )
 
-            deleted = cls.db.delete_category(session, category_id, family_id)
-            if not deleted:
-                raise HTTPException(
-                    status_code=status.HTTP_404_NOT_FOUND,
-                    detail=f"The category associated with ID: {category_id} could not be deleted.",
-                )
             session.commit()
         except Exception:
             session.rollback()

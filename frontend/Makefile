@@ -1,3 +1,5 @@
+.PHONY: i run build lint format format-check audit
+
 i:
 	npm install
 
@@ -15,3 +17,6 @@ format:
 
 format-check:
 	npm run format:check
+
+audit:
+	npm audit --omit=dev

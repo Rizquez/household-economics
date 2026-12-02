@@ -21,8 +21,8 @@ class IncomeResponse(ResponseBase):
 
 
 class IncomeRequest(RequestBase):
-    name: StrictStr
+    name: Annotated[StrictStr, Field(max_length=150)]
     created_at: datetime
     amount: Annotated[Decimal, Field(gt=0)]
-    notes: Optional[StrictStr] = None
+    notes: Optional[Annotated[StrictStr, Field(max_length=2000)]] = None
     category_id: Annotated[int, Field(strict=True, ge=1)]

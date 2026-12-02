@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import List, Dict, TYPE_CHECKING
 from fastapi import status, HTTPException
 
@@ -121,13 +122,19 @@ class FamilyBusiness(Business):
                 },
             )
 
-            session.flush()
-
-            send_family_invitation(
-                invited_by_user_name, family.name, email, invited_by_user_email
-            )
-
+            family_name = family.name
             session.commit()
+
+            try:
+                send_family_invitation(
+                    invited_by_user_name,
+                    family_name,
+                    normalized_email,
+                    invited_by_user_email,
+                )
+            except Exception:
+                logging.exception("Unable to send family invitation email.")
+
         except Exception:
             session.rollback()
             raise
