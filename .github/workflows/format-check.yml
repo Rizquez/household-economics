@@ -3,6 +3,7 @@ name: Format Check
 on:
   pull_request:
     branches:
+      - main
       - release
 
 permissions:
