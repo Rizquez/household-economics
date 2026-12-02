@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from typing import List, TYPE_CHECKING
+from typing import List, Annotated, TYPE_CHECKING
 from fastapi import APIRouter, Depends
+from pydantic import Field
 
 from src.auth import get_valid_user
 from src.business import BudgetBusiness
@@ -46,7 +47,7 @@ def route_get_budget_group(
 
 @router.put("")
 def route_update_budgets(
-    request: List[BudgetUpdateRequest],
+    request: Annotated[List[BudgetUpdateRequest], Field(max_length=200)],
     current_user: "CurrentUser" = Depends(get_valid_user),
 ) -> List[BudgetResponse]:
     return BudgetBusiness.update_budgets(

@@ -25,6 +25,7 @@ class AuthBusiness(Business):
         clerk_user: Dict[str, Any],
     ) -> CurrentUser:
         session = cls.create_session()
+        access_notification = None
         try:
             clerk_id = claims["sub"]
 
@@ -33,33 +34,25 @@ class AuthBusiness(Business):
 
             user = cls.db.get_user_by_clerk_id(session, clerk_id)
             if user is None:
-                user = cls.db.get_user_by_email(session, email)
-                if user is None:
-                    user = cls.db.create_user(
-                        session,
-                        {
-                            "clerk_id": clerk_id,
-                            "email": email,
-                            "name": name,
-                            "access_allowed": False,
-                        },
+                existing_user = cls.db.get_user_by_email(session, email)
+                if existing_user is not None:
+                    raise HTTPException(
+                        status_code=status.HTTP_409_CONFLICT,
+                        detail="Email address is already associated with another account.",
                     )
-                else:
-                    user.clerk_id = clerk_id
-                    user.name = name
-                    user.access_allowed = False
+
+                user = cls.db.create_user(
+                    session,
+                    {
+                        "clerk_id": clerk_id,
+                        "email": email,
+                        "name": name,
+                        "access_allowed": False,
+                    },
+                )
                 session.flush()
 
-                if is_server_environment():
-                    try:
-                        send_access_request_email(
-                            user.name,
-                            user.email,
-                            user.clerk_id,
-                        )
-                    except Exception as ex:
-                        # TODO: improve logging
-                        logging.exception("Unable to send access request email: %s", ex)
+                access_notification = (user.name, user.email, user.clerk_id)
 
             family_member = None
             if user.access_allowed:
@@ -67,7 +60,7 @@ class AuthBusiness(Business):
 
             session.commit()
 
-            return CurrentUser(
+            current_user = CurrentUser(
                 id=user.id,
                 clerk_id=user.clerk_id,
                 email=user.email,
@@ -77,6 +70,16 @@ class AuthBusiness(Business):
                 ),
                 access_allowed=user.access_allowed,
             )
+
+            session.commit()
+
+            if access_notification is not None and is_server_environment():
+                try:
+                    send_access_request_email(*access_notification)
+                except Exception:
+                    logging.exception("Unable to send access request email.")
+
+            return current_user
         except Exception:
             session.rollback()
             raise
@@ -89,15 +92,20 @@ class AuthBusiness(Business):
         email_addresses = clerk_user.get("email_addresses", [])
 
         for email in email_addresses:
-            if email.get("id") == primary_email_id:
-                return email["email_address"]
+            if email.get("id") != primary_email_id:
+                continue
 
-        if email_addresses:
-            return email_addresses[0]["email_address"]
+            if email.get("verification", {}).get("status") != "verified":
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Email address must be verified.",
+                )
+
+            return email["email_address"].strip().lower()
 
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Clerk user does not have an email address.",
+            detail="Clerk user does not have a primary email address.",
         )
 
     @staticmethod

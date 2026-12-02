@@ -11,6 +11,10 @@
     "format:check": "prettier . --check",
     "preview": "vite preview"
   },
+  "overrides": {
+    "ws": "8.23.0",
+    "cross-spawn": "7.1.0"
+  },
   "dependencies": {
     "@clerk/react": "^6.18.8",
     "@fortawesome/fontawesome-svg-core": "^7.2.0",

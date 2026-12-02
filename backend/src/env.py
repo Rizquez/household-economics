@@ -1,4 +1,5 @@
 import os
+from typing import Tuple
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -68,3 +69,14 @@ def get_rate_limit_requests() -> int:
 
 def get_rate_limit_window_seconds() -> int:
     return _get_required_positive_int("RATE_LIMIT_WINDOW_SECONDS", 60)
+
+
+def get_trusted_proxy_ips() -> Tuple[str, ...]:
+    value = os.getenv("TRUSTED_PROXY_IPS", "")
+    
+    return tuple(
+        proxy_ip.strip()
+        for proxy_ip in value.split(",")
+        if proxy_ip.strip()
+    )
+
