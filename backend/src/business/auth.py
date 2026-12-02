@@ -58,8 +58,6 @@ class AuthBusiness(Business):
             if user.access_allowed:
                 family_member = cls.__get_or_create_family_member(session, user)
 
-            session.commit()
-
             current_user = CurrentUser(
                 id=user.id,
                 clerk_id=user.clerk_id,
