@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Optional, Dict, TYPE_CHECKING
+from sqlalchemy import func
 
 from models import User
 from .core import ServiceBase
@@ -23,4 +24,4 @@ class UserService(ServiceBase):
 
     @classmethod
     def get_user_by_email(cls, session: "scoped_session", email: str) -> Optional[User]:
-        return cls.find(session, User.email == email, model=User)
+        return cls.find(session, func.lower(User.email) == email.strip().lower(), model=User)

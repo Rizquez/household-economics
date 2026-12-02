@@ -31,15 +31,15 @@ class ExpenseResponse(ResponseBase):
 
 
 class ExpenseItemRequest(RequestBase):
-    product: StrictStr
+    product: Annotated[StrictStr, Field(max_length=150)]
     amount: Annotated[Decimal, Field(gt=0)]
     category_id: Annotated[int, Field(strict=True, ge=1)]
 
 
 class ExpenseRequest(RequestBase):
-    name: StrictStr
+    name: Annotated[StrictStr, Field(max_length=150)]
     created_at: datetime
     amount: Annotated[Decimal, Field(gt=0)]
-    notes: Optional[StrictStr] = None
+    notes: Optional[Annotated[StrictStr, Field(max_length=2000)]] = None
     category_id: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
-    items: Optional[List[ExpenseItemRequest]] = None
+    items: Optional[Annotated[List[ExpenseItemRequest], Field(max_length=100)]] = None

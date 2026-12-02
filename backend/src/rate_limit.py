@@ -4,13 +4,39 @@ from fastapi.responses import JSONResponse
 from pyrate_limiter import Duration, Limiter, Rate
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
+from ipaddress import ip_address
+
+from src.env import get_trusted_proxy_ips
 
 
 def identify_client(request: Request) -> str:
     if request.client is None:
         return "unknown-client"
 
-    return request.client.host
+    client_ip = request.client.host
+
+    try:
+        client_address = ip_address(client_ip)
+    except ValueError:
+        return client_ip
+
+    trusted_proxies = get_trusted_proxy_ips()
+
+    if not any(
+        client_address == ip_address(proxy_ip)
+        for proxy_ip in trusted_proxies
+    ):
+        return client_ip
+
+    forwarded_ips = request.headers.getlist("cf-connecting-ip")
+
+    if len(forwarded_ips) != 1:
+        return client_ip
+
+    try:
+        return str(ip_address(forwarded_ips[0].strip()))
+    except ValueError:
+        return client_ip
 
 
 def is_cors_preflight(request: Request) -> bool:
