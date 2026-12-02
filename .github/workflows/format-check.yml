@@ -56,7 +56,7 @@ jobs:
 
       - name: Install frontend
         working-directory: frontend
-        run: npm ci
+        run: make i
 
       - name: Check frontend formatting
         working-directory: frontend
