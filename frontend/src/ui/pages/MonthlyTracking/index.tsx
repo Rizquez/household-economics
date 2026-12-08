@@ -21,6 +21,7 @@ const MonthlyTracking = () => {
     family,
     isReady,
     setSelectedPeriod,
+    selectPeriod,
   } = useMonthlyTrackingPage();
 
   if (!isReady || !family) return null;
@@ -60,7 +61,7 @@ const MonthlyTracking = () => {
         <MonthlyTrackingControls
           selectedPeriod={selectedPeriod}
           periodOptions={periodOptions}
-          onPeriodChange={setSelectedPeriod}
+          onPeriodChange={selectPeriod}
           onNewRecord={openCreateRecord}
         />
       </div>
