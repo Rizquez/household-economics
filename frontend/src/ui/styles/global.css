@@ -2,6 +2,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans/dm-sans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
 @theme {
   --color-primary: #4caf9e;
   --color-secondary: #6c63ff;
@@ -32,7 +40,7 @@
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   background: var(--color-background);
   color: var(--color-text-primary);
 }
