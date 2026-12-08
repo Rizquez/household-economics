@@ -58,7 +58,7 @@ if (!CLERK_PUBLISHABLE_KEY) {
 
 const App = () => (
   <ThemeProvider>
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY}>
+    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} telemetry={false}>
       <AuthTokenHandler />
       <ApplicationSession />
     </ClerkProvider>
