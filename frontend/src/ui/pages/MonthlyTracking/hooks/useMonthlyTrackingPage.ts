@@ -12,12 +12,6 @@ const useMonthlyTrackingPage = () => {
     return localStorage.getItem("monthlyPeriod") ?? "";
   });
 
-  useEffect(() => {
-    if (selectedPeriod) {
-      localStorage.setItem("monthlyPeriod", selectedPeriod);
-    }
-  }, [selectedPeriod]);
-
   const { showLoading, showModal, closeModal } = useModal();
 
   const {
@@ -153,6 +147,13 @@ const useMonthlyTrackingPage = () => {
     [sortedPeriods],
   );
 
+  const selectPeriod = (period: string) => {
+    setSelectedPeriod(period);
+    if (period) {
+      localStorage.setItem("monthlyPeriod", period);
+    }
+  };
+
   return {
     selectedPeriod: activePeriod,
     periodOptions,
@@ -162,6 +163,7 @@ const useMonthlyTrackingPage = () => {
     family,
     isReady: !isLoading && !hasError,
     setSelectedPeriod,
+    selectPeriod,
   };
 };
 
