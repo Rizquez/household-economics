@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
             {paths.privacypolicy.label}
           </h1>
           <p className="text-lg text-text-secondary pt-2">
-            Last updated: December 10, 2026
+            Last updated: December 09, 2026
           </p>
         </div>
 
@@ -81,10 +81,11 @@ const PrivacyPolicy = () => {
 
           <p>
             Account data includes your name, email address, Clerk identifier,
-            internal identifier, creation date, approval status and family
-            membership and role. Identity information is obtained through Clerk
-            and Google when you authenticate. We do not collect your Google
-            password directly.
+            internal identifier, creation date, approval status, family
+            membership and role, and the recorded date of legal document
+            acceptance where available. Identity information is obtained through
+            Clerk and Google when you authenticate. We do not collect your
+            Google password directly.
           </p>
 
           <p>
@@ -205,12 +206,14 @@ const PrivacyPolicy = () => {
 
           <p>
             Clerk provides authentication and session management. Google
-            provides identity services and Gmail communications. EmailJS
-            delivers functional notifications, including access requests and
-            invitations, and may receive names, email addresses, authentication
-            identifiers and invitation information. Email recipients and their
-            mail providers also receive the corresponding messages. Data may be
-            disclosed to competent authorities where legally required:
+            provides identity services and consumer Gmail communications under
+            its applicable privacy policies and terms.
+          </p>
+
+          <p>
+            EmailJS delivers functional notifications, including access requests
+            and invitations, and may receive names, email addresses,
+            authentication identifiers and invitation information.
           </p>
 
           <p>
@@ -219,6 +222,12 @@ const PrivacyPolicy = () => {
             are not stored under this configuration. IP addresses are processed
             temporarily in memory for rate limiting, while basic delivery status
             and timestamps are retained.
+          </p>
+
+          <p>
+            Email recipients and their mail providers also receive the
+            corresponding messages. Data may be disclosed to competent
+            authorities where legally required:
           </p>
 
           <ul className="list-disc pl-5 marker:text-primary sm:pl-6">
@@ -310,16 +319,30 @@ const PrivacyPolicy = () => {
 
           <p>
             Providers may process information outside the European Economic
-            Area, including in the United States. Where Chapter V GDPR applies,
-            transfers require an applicable adequacy decision or other lawful
-            safeguard, such as standard contractual clauses.
+            Area, including in the United States. EmailJS is established in
+            Singapore and declares processing infrastructure in the United
+            States.
           </p>
 
           <p>
-            EmailJS has confirmed that its Data Processing Agreement applies to
-            individual developers and incorporates the EU standard contractual
-            clauses by reference. The applicability and effectiveness of the
-            relevant transfer safeguards remain subject to verification.
+            Cloudflare, Google, Netlify and Clerk describe the EU-US Data
+            Privacy Framework among their international data transfer
+            mechanisms. Transfers covered by an applicable certification may
+            rely on the corresponding European Commission adequacy decision.
+          </p>
+
+          <p>
+            Where Chapter V GDPR applies and an adequacy decision does not cover
+            the transfer, other applicable safeguards are required, such as the
+            European Commission&apos;s Standard Contractual Clauses.
+          </p>
+
+          <p>
+            EmailJS states that its Data Processing Agreement applies to
+            individual developers and incorporates the EU Standard Contractual
+            Clauses by reference. The applicable clauses, their scope and the
+            effectiveness of the relevant transfer safeguards have not been
+            fully verified.
           </p>
 
           <p>
@@ -356,6 +379,24 @@ const PrivacyPolicy = () => {
             retention schedule is currently established. External provider
             retention varies by service and processing activity. No backup
             system is currently implemented.
+          </p>
+
+          <p>
+            Cloudflare documents retention periods of at least 31 days for
+            certain HTTP analytics datasets and 31 days for certain security
+            analytics and event datasets.
+          </p>
+
+          <p>
+            Clerk provides a one-day retention period for application and email
+            logs under its Hobby plan. This does not establish the retention
+            period of authentication records or deleted user accounts.
+          </p>
+
+          <p>
+            EmailJS provides a seven-day email history under its Free plan. This
+            does not necessarily establish the retention period of all delivery
+            metadata.
           </p>
 
           <p>
@@ -408,21 +449,46 @@ const PrivacyPolicy = () => {
           <p>
             Clerk authentication and its security infrastructure use cookies and
             browser storage for sessions, authentication status and abuse
-            prevention. Observed cookie names include __client, __client_uat and
-            suffixed variants, __session and suffixed variants,
-            __clerk_handshake, clerk_active_context, __cf_bm and _cfuvid. Some
-            authentication cookies may be scoped to the parent domain.
+            prevention. Observed cookie names include:
           </p>
 
+          <ul className="list-disc pl-5 sm:pl-6">
+            <li>__client</li>
+            <li>__client_uat and suffixed variants</li>
+            <li>__session and suffixed variants</li>
+            <li>__clerk_handshake</li>
+            <li>clerk_active_context</li>
+            <li>__cf_bm</li>
+            <li>_cfuvid</li>
+          </ul>
+
+          <p>Some authentication cookies may be scoped to the parent domain.</p>
+
+          <p>The observed Clerk local storage identifiers include:</p>
+
+          <ul className="list-disc pl-5 sm:pl-6">
+            <li>__clerk_environment</li>
+            <li>
+              __clerk_protect_pid and, in some sessions, __clerk_protect_st with
+              a domain suffix
+            </li>
+          </ul>
+
           <p>
-            The observed Clerk local storage identifiers include
-            __clerk_environment, __clerk_protect_pid and, in some sessions,
-            __clerk_protect_st with a domain suffix. Exact purposes and
-            retention of certain identifiers remain under review. Cloudflare
-            documents __cf_bm as a bot-management cookie expiring after 30
-            minutes of inactivity; _cfuvid may distinguish clients for rate
-            limiting. Session and persistent cookie lifetimes vary.
+            Exact purposes and retention of certain identifiers remain under
+            review.
           </p>
+
+          <p>Cloudflare documents:</p>
+
+          <ul className="list-disc pl-5 sm:pl-6">
+            <li>
+              __cf_bm as a bot-management cookie expiring after 30 minutes of
+              inactivity
+            </li>
+            <li>_cfuvid may distinguish clients for rate limiting</li>
+            <li>Session and persistent cookie lifetimes vary</li>
+          </ul>
 
           <p>
             Application storage may remember selected theme and period
@@ -445,6 +511,22 @@ const PrivacyPolicy = () => {
               >
                 <span className="min-w-0 wrap-break-word">
                   Cloudflare cookie documentation
+                </span>
+                <FontAwesomeIcon
+                  icon={paths.privacypolicy.icon}
+                  className="shrink-0"
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://clerk.com/docs/guides/how-clerk-works/cookies"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={legalTextClasses.link}
+              >
+                <span className="min-w-0 wrap-break-word">
+                  Clerk cookie documentation
                 </span>
                 <FontAwesomeIcon
                   icon={paths.privacypolicy.icon}
