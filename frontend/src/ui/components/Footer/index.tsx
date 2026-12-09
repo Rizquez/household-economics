@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { paths } from "@/ui/routes/paths";
 import useAppLayoutVisibility from "@/ui/hooks/useAppLayoutVisibility";
 
@@ -15,13 +14,19 @@ const Footer = () => {
           © {year} Household Economics
         </p>
       </div>
-      <div className="flex items-center justify-start md:justify-center">
+      <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-6">
         <Link
           to={paths.privacypolicy.href}
-          className="flex items-center gap-3 text-sm text-text-primary transition-colors hover:text-primary"
+          className="text-sm text-text-primary transition-colors hover:text-primary"
         >
-          <span>{paths.privacypolicy.label}</span>
-          <FontAwesomeIcon icon={paths.privacypolicy.icon} />
+          {paths.privacypolicy.label}
+        </Link>
+
+        <Link
+          to={paths.termsofservice.href}
+          className="text-sm text-text-primary transition-colors hover:text-primary"
+        >
+          {paths.termsofservice.label}
         </Link>
       </div>
     </footer>
