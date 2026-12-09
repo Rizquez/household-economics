@@ -16,7 +16,7 @@ const TermsOfService = () => {
             {paths.termsofservice.label}
           </h1>
           <p className="text-lg text-text-secondary pt-2">
-            Last updated: December 9, 2026
+            Last updated: December 09, 2026
           </p>
         </div>
 
@@ -34,20 +34,29 @@ const TermsOfService = () => {
           <h2 className="text-lg font-semibold">1. Service and agreement</h2>
 
           <p>
-            Household Economics is operated by Pedro Rizquez in Spain. Contact{" "}
-            <span className={legalTextClasses.email}>
-              contact@pekafamily.com
-            </span>{" "}
-            for general matters,{" "}
-            <span className={legalTextClasses.email}>
-              privacy@pekafamily.com
-            </span>{" "}
-            for privacy and{" "}
-            <span className={legalTextClasses.email}>
-              security@pekafamily.com
-            </span>{" "}
-            for security concerns.
+            Household Economics is operated by Pedro Rizquez in Spain. Contact:
           </p>
+
+          <ul className="list-disc pl-5 sm:pl-6">
+            <li>
+              <span className={legalTextClasses.email}>
+                contact@pekafamily.com
+              </span>{" "}
+              for general matters
+            </li>
+            <li>
+              <span className={legalTextClasses.email}>
+                privacy@pekafamily.com
+              </span>{" "}
+              for privacy
+            </li>
+            <li>
+              <span className={legalTextClasses.email}>
+                security@pekafamily.com
+              </span>{" "}
+              for security concerns
+            </li>
+          </ul>
 
           <p>
             The service is free and intended exclusively for personal and
@@ -57,11 +66,11 @@ const TermsOfService = () => {
           </p>
 
           <p>
-            These Terms govern use of the hosted service. Registration requires
-            express acceptance of these Terms when the acceptance mechanism is
-            enabled. Users must be given access to the Terms before accepting
-            them. The Privacy Policy explains personal data processing and is
-            not a blanket consent agreement:
+            These Terms govern use of the hosted service. New user registration
+            requires express acceptance of these Terms. Users must be given
+            access to the Terms before accepting them. The Privacy Policy
+            explains personal data processing and is not a blanket consent
+            agreement:
           </p>
 
           <ul className="list-disc pl-5 marker:text-primary sm:pl-6">
