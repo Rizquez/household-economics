@@ -13,3 +13,8 @@ export const chartTooltipStyles = {
     color: "var(--color-text-secondary)",
   },
 } as const;
+
+export const legalTextClasses = {
+  link: "inline-flex min-w-0 w-fit max-w-full items-center text-sm text-primary transition-colors hover:underline gap-1",
+  email: "font-bold",
+} as const;

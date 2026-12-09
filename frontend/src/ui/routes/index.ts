@@ -7,8 +7,10 @@ import FamilyManagement from "@/ui/pages/FamilyManagement";
 import { paths } from "@/ui/routes/paths";
 import Home from "@/ui/pages/Home";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
+import TermsOfService from "../pages/TermsOfService";
+import type { RouteDefinition } from "./types";
 
-const routes = [
+const routes: RouteDefinition[] = [
   {
     path: paths.home.href,
     component: Home,
@@ -55,6 +57,12 @@ const routes = [
     path: paths.privacypolicy.href,
     component: PrivacyPolicy,
     title: paths.privacypolicy.title,
+    authRequired: false,
+  },
+  {
+    path: paths.termsofservice.href,
+    component: TermsOfService,
+    title: paths.termsofservice.title,
     authRequired: false,
   },
 ];

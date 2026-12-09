@@ -55,4 +55,10 @@ export const paths = {
     label: "Privacy policy",
     icon: faArrowUpRightFromSquare,
   },
+  termsofservice: {
+    href: "/terms-service",
+    title: "Terms of service",
+    label: "Terms of service",
+    icon: faArrowUpRightFromSquare,
+  },
 } as const;
