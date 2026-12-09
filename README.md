@@ -1,4 +1,4 @@
-# Household Economics - v1.3.3
+# Household Economics - v1.3.4
 
 ## 🧾 Project description
 
