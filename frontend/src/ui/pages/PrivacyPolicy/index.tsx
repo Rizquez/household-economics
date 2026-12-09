@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
             {paths.privacypolicy.label}
           </h1>
           <p className="text-lg text-text-secondary pt-2">
-            Last updated: December 9, 2026
+            Last updated: December 10, 2026
           </p>
         </div>
 
@@ -213,6 +213,14 @@ const PrivacyPolicy = () => {
             disclosed to competent authorities where legally required:
           </p>
 
+          <p>
+            EmailJS is configured not to retain private delivery data. According
+            to the provider, email content, template parameters and IP addresses
+            are not stored under this configuration. IP addresses are processed
+            temporarily in memory for rate limiting, while basic delivery status
+            and timestamps are retained.
+          </p>
+
           <ul className="list-disc pl-5 marker:text-primary sm:pl-6">
             <li>
               <a
@@ -304,9 +312,18 @@ const PrivacyPolicy = () => {
             Providers may process information outside the European Economic
             Area, including in the United States. Where Chapter V GDPR applies,
             transfers require an applicable adequacy decision or other lawful
-            safeguard, such as standard contractual clauses. The specific
-            mechanism applicable to each processing activity is subject to
-            verification. Contact{" "}
+            safeguard, such as standard contractual clauses.
+          </p>
+
+          <p>
+            EmailJS has confirmed that its Data Processing Agreement applies to
+            individual developers and incorporates the EU standard contractual
+            clauses by reference. The applicability and effectiveness of the
+            relevant transfer safeguards remain subject to verification.
+          </p>
+
+          <p>
+            Contact{" "}
             <span className={legalTextClasses.email}>
               privacy@pekafamily.com
             </span>{" "}
@@ -339,6 +356,15 @@ const PrivacyPolicy = () => {
             retention schedule is currently established. External provider
             retention varies by service and processing activity. No backup
             system is currently implemented.
+          </p>
+
+          <p>
+            Under the current EmailJS configuration, email content, template
+            parameters and IP addresses are not retained by EmailJS. According
+            to the provider, email content is also excluded from its backups.
+            Basic delivery records are retained for a period that has not been
+            confirmed. Email copies may remain stored by the sending and
+            receiving email providers.
           </p>
 
           <h2 className="pt-6 text-lg font-semibold sm:pt-8">

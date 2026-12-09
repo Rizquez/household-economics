@@ -5,3 +5,7 @@
 .DS_Store
 household-economics.code-workspace
 .env.bulk
+
+
+# Internal legal documentation
+/legal/
