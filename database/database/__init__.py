@@ -13,5 +13,6 @@ from models import (
     Income,
     Role,
     SavingsInvestments,
+    Suscription,
     User,
 )

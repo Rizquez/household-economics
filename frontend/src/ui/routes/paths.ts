@@ -6,6 +6,7 @@ import {
   faTags,
   faPeopleRoof,
   faArrowUpRightFromSquare,
+  faMartiniGlass,
 } from "@fortawesome/free-solid-svg-icons";
 
 export const paths = {
@@ -54,5 +55,11 @@ export const paths = {
     title: "Privacy policy",
     label: "Privacy policy",
     icon: faArrowUpRightFromSquare,
+  },
+  suscriptions: {
+    href: "/suscriptions",
+    title: "Suscriptions",
+    label: "Suscriptions",
+    icon: faMartiniGlass,
   },
 } as const;

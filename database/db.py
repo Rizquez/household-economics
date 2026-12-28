@@ -20,6 +20,7 @@ from services import (
     IncomeService,
     SavingsInvestmentsService,
     CurrencyTypeService,
+    SuscriptionService,
 )
 
 if TYPE_CHECKING:
@@ -41,6 +42,7 @@ class Database(
     IncomeService,
     SavingsInvestmentsService,
     CurrencyTypeService,
+    SuscriptionService,
 ):
     __instance = None
 

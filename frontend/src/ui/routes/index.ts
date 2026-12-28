@@ -7,6 +7,7 @@ import FamilyManagement from "@/ui/pages/FamilyManagement";
 import { paths } from "@/ui/routes/paths";
 import Home from "@/ui/pages/Home";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
+import Suscriptions from "@/ui/pages/Suscriptions";
 
 const routes = [
   {
@@ -56,6 +57,12 @@ const routes = [
     component: PrivacyPolicy,
     title: paths.privacypolicy.title,
     authRequired: false,
+  },
+  {
+    path: paths.suscriptions.href,
+    component: Suscriptions,
+    title: paths.suscriptions.title,
+    authRequired: true,
   },
 ];
 

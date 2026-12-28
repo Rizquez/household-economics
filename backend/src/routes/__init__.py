@@ -12,6 +12,7 @@ from .income import router as income_router
 from .monthly_tracking import router as monthly_tracking_router
 from .record_type import router as record_type_router
 from .savings_investments import router as savings_investments_router
+from .suscription import router as suscription_router
 from .user import router as router_user
 
 if TYPE_CHECKING:
@@ -29,6 +30,7 @@ map_routers = {
     "/monthly-tracking": (monthly_tracking_router, "Monthly Tracking"),
     "/record-type": (record_type_router, "Record Type"),
     "/savings-investments": (savings_investments_router, "Savings Investments"),
+    "/suscription": (suscription_router, "Suscription"),
     "/user": (router_user, "User"),
 }
 

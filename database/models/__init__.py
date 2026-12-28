@@ -12,3 +12,4 @@ from .record_type import RecordType
 from .role import Role
 from .savings_investments import SavingsInvestments
 from .user import User
+from .suscription import Suscription

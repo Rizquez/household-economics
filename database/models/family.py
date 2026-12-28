@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from .expense import Expense
     from .savings_investments import SavingsInvestments
     from .currency_type import CurrencyType
+    from .suscription import Suscription
 
 
 class Family(ModelBase):
@@ -49,3 +50,5 @@ class Family(ModelBase):
     )
 
     currency_type: Mapped["CurrencyType"] = relationship(back_populates="families")
+
+    Suscription: Mapped[List["Suscription"]] = relationship(back_populates="family")
