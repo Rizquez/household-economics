@@ -15,7 +15,7 @@ const kEYS = [
   "savingsinvestments",
   "annualbudget",
   "categories",
-  "suscriptions"
+  "suscriptions",
 ] as const;
 
 const Sidebar = () => {

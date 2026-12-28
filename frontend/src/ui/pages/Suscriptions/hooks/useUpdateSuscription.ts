@@ -5,32 +5,32 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { SUSCRIPTIONS_QUERY_KEY } from "./constants";
 
 const useUpdateSuscription = () => {
-    const queryClient = useQueryClient();
-    const { showLoading, showModal, closeModal } = useModal();
+  const queryClient = useQueryClient();
+  const { showLoading, showModal, closeModal } = useModal();
 
-    return useMutation({
-        mutationFn: (request: UpdateSuscriptionRequest) =>
-            updateSuscription.execute(request),
+  return useMutation({
+    mutationFn: (request: UpdateSuscriptionRequest) =>
+      updateSuscription.execute(request),
 
-        onMutate: () => {
-            showLoading("Updating suscription, please wait...");
-        },
+    onMutate: () => {
+      showLoading("Updating suscription, please wait...");
+    },
 
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: [SUSCRIPTIONS_QUERY_KEY],
-            });
-            closeModal();
-        },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: [SUSCRIPTIONS_QUERY_KEY],
+      });
+      closeModal();
+    },
 
-        onError: (error) => {
-            showModal({
-                type: "error",
-                title: "Update suscription",
-                message: error.message,
-            });
-        },
-    });
+    onError: (error) => {
+      showModal({
+        type: "error",
+        title: "Update suscription",
+        message: error.message,
+      });
+    },
+  });
 };
 
 export default useUpdateSuscription;
