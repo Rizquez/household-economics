@@ -16,13 +16,15 @@ if TYPE_CHECKING:
 router = APIRouter()
 
 
-@router.post("/{category_id}")
+@router.post("/{category_id}/{year}")
 def route_create_budget_group(
     category_id: str,
+    year: str,
     current_user: "CurrentUser" = Depends(get_valid_user),
 ) -> BudgetGroupResponse:
     return BudgetBusiness.create_budget_group(
         validate_non_negative_num(category_id),
+        validate_non_negative_num(year),
         current_user.family_id,
     )
 

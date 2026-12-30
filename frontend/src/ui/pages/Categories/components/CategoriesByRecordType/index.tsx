@@ -12,6 +12,7 @@ import Input from "@/ui/components/Input";
 import Tooltip from "@/ui/components/Tooltip";
 import type { CategoriesByRecordTypeProps } from "./types";
 import useCategoriesByRecordType from "./hooks/useCategoriesByRecordType.ts";
+import ExportCategoryToBudget from "./components/ExportCategoryToBudget/index.tsx";
 
 const CategoriesByRecordType = ({
   recordType,
@@ -23,6 +24,9 @@ const CategoriesByRecordType = ({
     isDeleting,
     isUpdating,
     isExportingToAnnualBudget,
+    exportingCategoryId,
+    startExport,
+    cancelExport,
     setEditingCategoryName,
     handleEdit,
     handleCancel,
@@ -39,7 +43,7 @@ const CategoriesByRecordType = ({
         <span className="min-w-0 wrap-break-word">{recordType.name}</span>
 
         {canExportToAnnualBudget && (
-          <Tooltip text="Only expense categories can be exported to the annual budget. Exports apply only to the current year. Export the category again next year to include it in a new annual budget.">
+          <Tooltip text="Only expense categories can be exported to the annual budget.">
             <FontAwesomeIcon
               icon={faCircleInfo}
               className="h-4 w-4 shrink-0 cursor-pointer text-text-secondary"
@@ -55,6 +59,7 @@ const CategoriesByRecordType = ({
 
         {categories.map((category) => {
           const isEditing = editingCategoryId === category.id;
+          const isSelectingExportYear = exportingCategoryId === category.id;
 
           return (
             <div
@@ -100,6 +105,15 @@ const CategoriesByRecordType = ({
                     </Button>
                   </Tooltip>
                 </div>
+              ) : canExportToAnnualBudget && isSelectingExportYear ? (
+                <ExportCategoryToBudget
+                  categoryId={category.id}
+                  disabled={
+                    isDeleting || isUpdating || isExportingToAnnualBudget
+                  }
+                  onExport={exportToAnnualBudget}
+                  onCancel={cancelExport}
+                />
               ) : (
                 <div className="flex shrink-0 self-end gap-2">
                   {canExportToAnnualBudget && (
@@ -109,7 +123,7 @@ const CategoriesByRecordType = ({
                         disabled={
                           isDeleting || isUpdating || isExportingToAnnualBudget
                         }
-                        onClick={() => exportToAnnualBudget(category.id)}
+                        onClick={() => startExport(category.id)}
                       >
                         <FontAwesomeIcon icon={faFileExport} />
                       </Button>

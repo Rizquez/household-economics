@@ -1,4 +1,4 @@
-# Household Economics - v1.3.5
+# Household Economics - v1.3.6
 
 ## 🧾 Project description
 
@@ -131,32 +131,6 @@ Each project has its own documentation, which explains its installation, configu
 - [Backend (README)](./backend/README.md)
 - [Database (README)](./database/README.md)
 - [Frontend (README)](./frontend/README.md)
-
-## 🚧 Roadmap
-
-Household Economics will continue to evolve through new versions.
-
-Some of the features planned for future versions include:
-
-- Comprehensive management of family members.
-- Invitation system.
-- Roles and permissions.
-- Financial goals.
-- Notifications.
-- Advanced statistics.
-- Mobile app/PWA.
-
-## 🎯 Project philosophy
-
-Household Economics is not intended to replace a banking app or a professional accounting tool.
-
-Its goal is to become the hub of household financial organization, providing a simple, intuitive experience that is fully tailored to a family’s real needs.
-
-Every new feature is designed according to three fundamental principles:
-
-- Simplicity over complexity.
-- Organization over automation.
-- Useful information over data overload.
 
 ## 🔒 License
 

@@ -18,3 +18,8 @@ export type UpdateBudgetRequest = {
   id: number;
   amount: number;
 };
+
+export type CreateBudgetGroupFromCategoryRequest = {
+  categoryId: number;
+  year: number;
+};

@@ -1,11 +1,11 @@
 import AnnualBudgetRepository from "./repository";
-import type { Budget, BudgetGroup, UpdateBudgetRequest } from "./types";
+import type { Budget, BudgetGroup, CreateBudgetGroupFromCategoryRequest, UpdateBudgetRequest } from "./types";
 
 const repository = new AnnualBudgetRepository();
 
 class CreateBudgetGroupFromCategory {
-  execute(categoryId: number): Promise<BudgetGroup> {
-    return repository.createFromCategory(categoryId);
+  execute(payload: CreateBudgetGroupFromCategoryRequest): Promise<BudgetGroup> {
+    return repository.createFromCategory(payload);
   }
 }
 
