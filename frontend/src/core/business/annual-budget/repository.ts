@@ -1,5 +1,10 @@
 import httpClient from "@/core/client/httpClient";
-import type { Budget, BudgetGroup, UpdateBudgetRequest } from "./types";
+import type {
+  Budget,
+  BudgetGroup,
+  CreateBudgetGroupFromCategoryRequest,
+  UpdateBudgetRequest,
+} from "./types";
 import type {
   BudgetGroupResponseDto,
   BudgetResponseDto,
@@ -7,9 +12,11 @@ import type {
 } from "./domain";
 
 class AnnualBudgetRepository {
-  async createFromCategory(categoryId: number): Promise<BudgetGroup> {
+  async createFromCategory(
+    payload: CreateBudgetGroupFromCategoryRequest,
+  ): Promise<BudgetGroup> {
     const response = await httpClient.post<BudgetGroupResponseDto>(
-      `/annual-budget/${categoryId}`,
+      `/annual-budget/${payload.categoryId}/${payload.year}`,
     );
 
     return this.toBudgetGroup(response.data);

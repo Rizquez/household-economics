@@ -13,6 +13,9 @@ const useCategoriesByRecordType = (
     null,
   );
   const [editingCategoryName, setEditingCategoryName] = useState("");
+  const [exportingCategoryId, setExportingCategoryId] = useState<number | null>(
+    null,
+  );
 
   const { mutate: deleteCategory, isPending: isDeleting } = useDeleteCategory();
   const { mutate: updateCategory, isPending: isUpdating } = useUpdateCategory();
@@ -47,8 +50,22 @@ const useCategoriesByRecordType = (
     );
   };
 
-  const exportToAnnualBudget = (categoryId: number) => {
-    createBudgetGroupFromCategory(categoryId);
+  const startExport = (categoryId: number) => {
+    setExportingCategoryId(categoryId);
+  };
+
+  const cancelExport = () => {
+    setExportingCategoryId(null);
+  };
+
+  const exportToAnnualBudget = (year: number) => {
+    if (exportingCategoryId === null || isExportingToAnnualBudget) return;
+
+    const currentYear = new Date().getFullYear();
+    if (year !== currentYear && year !== currentYear + 1) return;
+
+    createBudgetGroupFromCategory({ categoryId: exportingCategoryId, year });
+    cancelExport();
   };
 
   const confirmDelete = (categoryId: number) => {
@@ -76,6 +93,9 @@ const useCategoriesByRecordType = (
     handleCancel,
     handleSave,
     deleteCategory,
+    exportingCategoryId,
+    startExport,
+    cancelExport,
     exportToAnnualBudget,
     confirmDelete,
   };
