@@ -22,7 +22,7 @@ class BudgetBusiness(Business):
             if year not in (current_year, current_year + 1):
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="The specified year cannot be earlier than the current year or later than the following year."
+                    detail="The specified year cannot be earlier than the current year or later than the following year.",
                 )
 
             existing_budget_group = cls.db.get_budget_group_by_category(

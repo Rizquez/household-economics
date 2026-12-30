@@ -1,5 +1,10 @@
 import AnnualBudgetRepository from "./repository";
-import type { Budget, BudgetGroup, CreateBudgetGroupFromCategoryRequest, UpdateBudgetRequest } from "./types";
+import type {
+  Budget,
+  BudgetGroup,
+  CreateBudgetGroupFromCategoryRequest,
+  UpdateBudgetRequest,
+} from "./types";
 
 const repository = new AnnualBudgetRepository();
 
