@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
             {paths.privacypolicy.label}
           </h1>
           <p className="text-lg text-text-secondary pt-2">
-            Last updated: December 09, 2026
+            Last updated: December 31, 2026
           </p>
         </div>
 
@@ -394,6 +394,15 @@ const PrivacyPolicy = () => {
           </p>
 
           <p>
+            Clerk does not publish specific retention periods for deleted user
+            data, backups, disaster recovery systems or Clerk Protect security
+            signals. According to the provider, these processing activities are
+            subject to its Data Processing Addendum, and its subprocessors are
+            bound by equivalent data protection terms. The specific retention
+            periods have not been confirmed.
+          </p>
+
+          <p>
             EmailJS provides a seven-day email history under its Free plan. This
             does not necessarily establish the retention period of all delivery
             metadata.
@@ -423,6 +432,32 @@ const PrivacyPolicy = () => {
             account. Authentication account deletion does not automatically
             remove application records.
           </p>
+
+          <p>
+            According to Clerk, deleting an authentication account removes the
+            Google OAuth access and refresh tokens stored by Clerk but does not
+            revoke the authorization granted through Google. You may separately
+            revoke this authorization through your Google account settings:
+          </p>
+
+          <ul className="list-disc pl-5 marker:text-primary sm:pl-6">
+            <li>
+              <a
+                href="https://myaccount.google.com/connections"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={legalTextClasses.link}
+              >
+                <span className="min-w-0 wrap-break-word">
+                  Manage Google third-party connections
+                </span>
+                <FontAwesomeIcon
+                  icon={paths.privacypolicy.icon}
+                  className="shrink-0"
+                />
+              </a>
+            </li>
+          </ul>
 
           <p>
             Removing a member or deleting an individual account does not
